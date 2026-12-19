@@ -4,6 +4,10 @@ A public repository of 3D models for hardware prototyping, plus the scripts
 that produce and check them. Each top-level directory covers one piece of
 hardware and has its own README. At present there is one: `sonata/`.
 
+**Start with [`HANDOFF.md`](HANDOFF.md).** It has the current state, the open
+items in order, and which of them need the owner's input. Update it whenever
+your work changes that state.
+
 ## Rules
 
 - **Model files are exported artefacts.** Never edit a `.step` or `.stl` by

@@ -14,5 +14,6 @@ their own terms.
 
 ## Working here
 
+[`HANDOFF.md`](HANDOFF.md) has the current state and the open items.
 [`AGENTS.md`](AGENTS.md) has the conventions for this repository, written for
 coding agents and useful to people too.
