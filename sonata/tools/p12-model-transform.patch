@@ -1,0 +1,18 @@
+--- a/SONATA-ONE.kicad_pcb
++++ b/SONATA-ONE.kicad_pcb
+@@ -34424,13 +34424,13 @@
+ 		)
+ 		(model "${KIPRJMOD}/ALTIUM_EMBEDDED_MODELS/XG8T-0841.STEP"
+ 			(offset
+-				(xyz 7.62 1.27 -3.0734)
++				(xyz 0 1.27 2.7127)
+ 			)
+ 			(scale
+ 				(xyz 1 1 1)
+ 			)
+ 			(rotate
+-				(xyz 90 -0 0)
++				(xyz -90 -0 0)
+ 			)
+ 		)
+ 	)

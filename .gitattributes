@@ -1,0 +1,4 @@
+# STEP files are generated text: do not show line diffs for them.
+*.step -diff
+*.stp -diff
+*.stl binary
