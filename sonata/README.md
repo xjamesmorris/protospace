@@ -119,6 +119,9 @@ C5 and the pin headers matter for an enclosure. Measure them on a real board.
   KiCad's `HVQFN-24-1EP_4x4mm_P0.5mm_EP2.1x2.1mm` model standing in for the
   `…EP2.5x2.5mm` model the board asks for, which the KiCad 10 library does not
   contain.
+- **Rubber feet.** The board is supplied with rubber feet on its underside,
+  3 mm high according to the owner. They are in none of the models, and their
+  positions are not recorded here.
 - **Not checked against a physical board.** Upstream's production Gerbers come
   from the Altium design; the KiCad project these models derive from is a port.
 

@@ -1,6 +1,7 @@
 # Handoff
 
-**Snapshot:** 2026-12-21, after the owner published version 0.3 of the case.
+**Snapshot:** 2026-12-21, after the owner published version 0.3 of the case
+and re-exported its base with a corrected hook window.
 
 A point-in-time restart note. Check `git log` and the files themselves before
 relying on it, and update it whenever the state below changes.
@@ -46,23 +47,16 @@ The four STL rows were run on 2026-12-21. The three board STEP rows are from
 2026-12-18; those files have not changed since. A case file is expected to show
 no board and no parts. `enclosure/sonata-case-v0.3.step` has not been through
 `check-models.py`, because the machine used on 2026-12-21 had no `DRAWEXE`. Its
-text shows two solids, `base_bumper` and `lid_2_hgrid`, whose vertices span the
+text shows two solids, `v0.3_base` and `v0.3_lid`, whose vertices span the
 same boxes as the two version 0.3 meshes.
 
 ## Open, in suggested order
 
-1. **Questions about the case.** Need the owner. They come from comparing the
-   case with the board models; `sonata/enclosure/README.md`, "Fit against the
-   board models", has the numbers.
-   - What does the board stand on? The openings are cut for a board whose
-     bottom face is 3.0 mm above the floor, and the base has no standoffs,
-     ledges or screw holes.
-   - Three small overlaps between the models: the Ethernet jack and the sill
-     of its opening (0.5 mm), the rib inside the y = 80 wall and the board
-     edge (0.3 mm), and one lid hook and its window (0.3 mm). Intended, or to
-     change in the next version?
-   - Print settings and anything learned from fitting the printed case, for
-     the enclosure README. It records only "PLA".
+1. **Case: what is still unanswered.** Needs the owner.
+   - The modelled Ethernet jack overlaps the sill of its opening by 0.5 mm.
+     Intended, or to change?
+   - Print settings and anything else learned from fitting the printed case,
+     for the enclosure README. It records only "PLA".
    - Whether to publish the CAD source. Only exports are here, so the case
      cannot be changed from this repository.
 
@@ -74,7 +68,8 @@ same boxes as the two version 0.3 meshes.
    - the display: how far its top surface stands above the board (the model
      shows 2.5 mm and is probably low);
    - board thickness, and a spot check of the outline and one mounting-hole
-     spacing against the models.
+     spacing against the models;
+   - the rubber feet: where they are. The owner gives their height as 3 mm.
 
    Record the results in `sonata/README.md` under "What the models do not show".
 
@@ -120,6 +115,15 @@ same boxes as the two version 0.3 meshes.
   approach questions that earlier versions of this note left open.
 - The case is the owner's original work under CC BY 4.0, like the rest of the
   original work here.
+- Answered by the owner on 2026-12-21, after the case was compared with the
+  board models: the board stands on the 3 mm rubber feet it came with, which
+  is why the base has no standoffs; and the ribs inside the case walls are
+  reinforcement and do not interfere with the board in the printed case. The
+  enclosure README records both.
+- The owner fixed the lid hook overlap on 2026-12-21 by exporting the version
+  0.3 base and STEP again, in place, with a taller hook window. Checked: that
+  window is the only change to the base, the lid is unchanged, and base and
+  lid no longer overlap. The print in the photo predates the change.
 - Photos are published without metadata. The owner asked for the EXIF data to
   be removed from the first one; `AGENTS.md` now has that as a rule.
 

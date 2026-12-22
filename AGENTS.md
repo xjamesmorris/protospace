@@ -55,8 +55,8 @@ Things worth knowing before working on it:
   real height) are listed in the README. Do not treat the model as complete.
 - `sonata/enclosure/` holds the owner's case design, exported from CAD. It has
   its own README. No recipe in `tools/` produces those files, so they cannot be
-  regenerated or changed here: a new version comes from the owner as new files,
-  and the old ones stay.
+  regenerated or changed here. Changes arrive as exports from the owner; do not
+  replace one yourself.
 - The case files use their own coordinate frame; the enclosure README gives the
   conversion. `check-models.py` reports `board MISSING` for a case file, which
   is the correct result.
