@@ -29,6 +29,9 @@ your work changes that state.
   tool, run the directory's check script and quote its output. Do not describe
   a model's contents from its file name or README.
 - Check a file's size before adding it. GitHub rejects files over 100 MB.
+- **Remove metadata from photos before adding them.** Strip EXIF and XMP
+  (device, time, location) without re-encoding the image, and confirm that
+  none is left.
 
 ## Sonata
 
@@ -50,6 +53,13 @@ Things worth knowing before working on it:
   with checksums.
 - The enclosure-relevant gaps (capacitor C5, headers P8 to P10, the display's
   real height) are listed in the README. Do not treat the model as complete.
+- `sonata/enclosure/` holds the owner's case design, exported from CAD. It has
+  its own README. No recipe in `tools/` produces those files, so they cannot be
+  regenerated or changed here: a new version comes from the owner as new files,
+  and the old ones stay.
+- The case files use their own coordinate frame; the enclosure README gives the
+  conversion. `check-models.py` reports `board MISSING` for a case file, which
+  is the correct result.
 
 ## Tools on a headless Linux machine
 

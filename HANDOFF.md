@@ -1,6 +1,6 @@
 # Handoff
 
-**Snapshot:** 2026-12-18, after pull request #1.
+**Snapshot:** 2026-12-21, after the owner published version 0.3 of the case.
 
 A point-in-time restart note. Check `git log` and the files themselves before
 relying on it, and update it whenever the state below changes.
@@ -8,8 +8,12 @@ relying on it, and update it whenever the state below changes.
 ## Goal
 
 A 3D-printable enclosure for the Sonata One development board. This repository
-holds the board models that the enclosure will be designed around and the tools
-behind them. **No enclosure design exists yet.**
+holds the board models the enclosure is designed around, the tools behind them,
+and the enclosure itself.
+
+**An enclosure exists.** Version 0.3, a base and a snap-fit lid with an open
+hex mesh, is in `sonata/enclosure/`. The owner designed it in CAD and has
+printed it in PLA; the photo there shows it closed over a board.
 
 ## Done
 
@@ -20,6 +24,11 @@ behind them. **No enclosure design exists yet.**
   checks what any model contains.
 - `sonata/README.md` documents the coordinate frame, the key parts, what the
   models lack and how they were made.
+- `sonata/enclosure/` has the case: `sonata-case-v0.3.step`, an STL each for
+  the base and the lid, a photo of the print, and the earlier base-only
+  `sonata-case-v0.1.stl`.
+- `sonata/enclosure/README.md` documents the case: its frame, every opening,
+  the lid, and how it fits the board models.
 
 Last check of the published models (`sonata/tools/check-models.py`):
 
@@ -29,12 +38,38 @@ Last check of the published models (`sonata/tools/check-models.py`):
 | `sonata-one-model-reduced.step` | present | 30 of 31, missing E3 | 0 of 412 |
 | `sonata-one-model-reduced-kicad.step` | present | 31 of 31 | 0 of 412 |
 | `sonata-one-model.stl` | present | 31 of 31 | 412 of 412 |
+| `enclosure/sonata-case-v0.1.stl` | missing | 0 of 31 | 0 of 412 |
+| `enclosure/sonata-case-v0.3-base.stl` | missing | 0 of 31 | 0 of 412 |
+| `enclosure/sonata-case-v0.3-lid.stl` | missing | 0 of 31 | 0 of 412 |
+
+The four STL rows were run on 2026-12-21. The three board STEP rows are from
+2026-12-18; those files have not changed since. A case file is expected to show
+no board and no parts. `enclosure/sonata-case-v0.3.step` has not been through
+`check-models.py`, because the machine used on 2026-12-21 had no `DRAWEXE`. Its
+text shows two solids, `base_bumper` and `lid_2_hgrid`, whose vertices span the
+same boxes as the two version 0.3 meshes.
 
 ## Open, in suggested order
 
-1. **Measure a real board.** Needs the owner and calipers. The models lack the
+1. **Questions about the case.** Need the owner. They come from comparing the
+   case with the board models; `sonata/enclosure/README.md`, "Fit against the
+   board models", has the numbers.
+   - What does the board stand on? The openings are cut for a board whose
+     bottom face is 3.0 mm above the floor, and the base has no standoffs,
+     ledges or screw holes.
+   - Three small overlaps between the models: the Ethernet jack and the sill
+     of its opening (0.5 mm), the rib inside the y = 80 wall and the board
+     edge (0.3 mm), and one lid hook and its window (0.3 mm). Intended, or to
+     change in the next version?
+   - Print settings and anything learned from fitting the printed case, for
+     the enclosure README. It records only "PLA".
+   - Whether to publish the CAD source. Only exports are here, so the case
+     cannot be changed from this repository.
+
+2. **Measure a real board.** Needs the owner and calipers. The models lack the
    parts that set an enclosure's height:
-   - capacitor C5: height and diameter;
+   - capacitor C5: height and diameter. It has to fit under the lid, which is
+     15.45 mm above the board's top face;
    - pin headers P8, P9 and P10: height;
    - the display: how far its top surface stands above the board (the model
      shows 2.5 mm and is probably low);
@@ -43,25 +78,11 @@ Last check of the published models (`sonata/tools/check-models.py`):
 
    Record the results in `sonata/README.md` under "What the models do not show".
 
-2. **Decide what the enclosure is for.** Needs the owner. Do not start a design
-   before these are answered:
-   - open tray or closed case;
-   - whether the Raspberry Pi, Arduino, PMOD and mikroBUS headers must stay
-     usable with boards plugged in;
-   - which of the joystick, buttons and DIP switches need access;
-   - mounting on the four inner holes or the three corner holes;
-   - printer bed size and material.
-
-3. **Design the enclosure.** The approach is undecided: generate it from a
-   script driven by `parts.tsv`, which needs a CAD library (none was installed
-   on the machine used so far), or model it in the owner's CAD program from a
-   reduced STEP. Put it under `sonata/enclosure/`.
-
-4. **`sonata-one-model-reduced.step` lacks terminal block E3.** Re-export it
+3. **`sonata-one-model-reduced.step` lacks terminal block E3.** Re-export it
    from CAD with E3, or remove it in favour of
    `sonata-one-model-reduced-kicad.step`. Both need the owner's say-so.
 
-5. **Report upstream.** Nothing has been filed with
+4. **Report upstream.** Nothing has been filed with
    [newaetech/sonata-pcb](https://github.com/newaetech/sonata-pcb). Draft an
    issue and get the owner's go-ahead before posting. Findings:
    - header P12's 3D model is placed upside down and 7.62 mm off its pads
@@ -71,6 +92,12 @@ Last check of the published models (`sonata/tools/check-models.py`):
    - U12 refers to a KiCad library model name the KiCad 10 library lacks;
    - the KiCad port is marked Apache-2.0, while the Altium project and the
      schematic PDF are marked CC-SA.
+
+5. **Optional: a fit check for the case.** The measurements in the enclosure
+   README were made with throwaway scripts: the STL meshes voxelised at 0.1 mm
+   with numpy, then compared with `parts.tsv`. If the case keeps changing, turn
+   that into a tool under `sonata/tools/` so each new export is checked the
+   same way.
 
 6. **Optional: stand-ins for the unmodelled parts.** Once measured, simple
    solids for C5, P8 to P10 and SW9 would make clearance checks complete.
@@ -87,10 +114,19 @@ Last check of the published models (`sonata/tools/check-models.py`):
   added beside the CAD-exported one for that reason.
 - Changes to this repository are planned first for the owner to review.
   Commits and pushes happen only when asked.
+- The enclosure is a closed case for general use: a base and a snap-fit lid
+  with an open hex mesh (the owner's commit `1f54390`). It is modelled in the
+  owner's CAD program, not generated by a script. This settles the purpose and
+  approach questions that earlier versions of this note left open.
+- The case is the owner's original work under CC BY 4.0, like the rest of the
+  original work here.
+- Photos are published without metadata. The owner asked for the EXIF data to
+  be removed from the first one; `AGENTS.md` now has that as a rule.
 
 ## Resuming
 
     sonata/tools/check-models.py sonata/*.step sonata/*.stl    # confirm the table above
+    sonata/tools/check-models.py sonata/enclosure/*.step sonata/enclosure/*.stl
     sonata/tools/export-models.sh                              # rebuild the STEP models into build/sonata/out/
 
 `export-models.sh` takes about a minute. On first run it downloads the pinned
@@ -98,5 +134,7 @@ upstream commit (about 290 MB) unless `SONATA_PCB_DIR` points at an existing
 checkout. The full populated STEP is not in this repository; that script
 produces it as `build/sonata/out/sonata-one-model-full.step`.
 
-Environment last used: Fedora 44, KiCad 10.0.8, OCCT 7.9.3 (`DRAWEXE`),
-Python 3 with numpy. No FreeCAD, no display. `AGENTS.md` lists the pitfalls.
+Environment for the model work: Fedora 44, KiCad 10.0.8, OCCT 7.9.3
+(`DRAWEXE`), Python 3 with numpy. No FreeCAD, no display. `AGENTS.md` lists the
+pitfalls. The 2026-12-21 update was made on macOS with Python 3 and numpy only:
+no KiCad and no `DRAWEXE`, so nothing was exported and no STEP file was checked.

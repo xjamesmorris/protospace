@@ -14,6 +14,9 @@ enclosures and fixtures around it.
 The key parts are the ones that shape an enclosure: connectors, headers,
 switches and the display. They are listed [below](#key-parts).
 
+A printable case designed around the board is in [`enclosure/`](enclosure/),
+with its own README.
+
 All files are in millimetres and share one coordinate frame.
 
 ## Coordinate frame and board facts
@@ -183,6 +186,9 @@ The files here are not upstream files. See [How the models were made](#how-the-m
 The upstream Sonata One design is Copyright © NewAE Technology Inc. and licensed under the Apache License, Version 2.0. A copy of that license is in [`LICENSE-Apache-2.0`](LICENSE-Apache-2.0).
 
 The work done here on the models (the export, corrections, selection and arrangement) is made available under [CC BY 4.0](../LICENSE). The underlying Sonata One design remains under the Apache License, Version 2.0. The scripts in `tools/` are under the [MIT License](tools/LICENSE).
+
+The case in [`enclosure/`](enclosure/) is the repository owner's original work
+under CC BY 4.0. It contains no board or component geometry; see its README.
 
 ### Third-party component models
 

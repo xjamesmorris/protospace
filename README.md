@@ -4,7 +4,7 @@
 
 | Directory | Contents |
 | --- | --- |
-| [`sonata/`](sonata/) | Models of the Sonata One development board: bare PCB, reduced and fully populated versions, a parts table, and the tools to rebuild them from the upstream KiCad project |
+| [`sonata/`](sonata/) | Models of the Sonata One development board: bare PCB, reduced and fully populated versions, a parts table, and the tools to rebuild them from the upstream KiCad project. A 3D-printable case for the board is in [`sonata/enclosure/`](sonata/enclosure/) |
 
 ## License
 
