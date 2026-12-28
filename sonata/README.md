@@ -9,6 +9,7 @@ enclosures and fixtures around it.
 | `sonata-one-model-reduced.step` | STEP | The PCB with 30 of the 31 key parts. Processed in Autodesk CAD software, which named the parts by model, not by reference designator. **Terminal block E3 is missing from this file.** |
 | `sonata-one-model-reduced-kicad.step` | STEP | The PCB with all 31 key parts, exported straight from KiCad. Parts are named by reference designator (`J2`, `SW8`, …) |
 | `sonata-one-model.stl` | STL (binary) | Mesh of the fully populated board: the PCB and all 443 modelled parts, 569,832 triangles |
+| `sonata-one-model.png` | PNG | A picture of `sonata-one-model.stl`, in the colours stored in that file |
 | `parts.tsv` | TSV | Every modelled part: reference designator, key flag, side, model name and bounding box |
 
 The key parts are the ones that shape an enclosure: connectors, headers,
@@ -169,6 +170,11 @@ works on files that have lost their reference designators:
 STEP checks need OCCT's `DRAWEXE` (Fedora: `opencascade-draw`); STL checks need
 `numpy`. Neither needs a display.
 
+    tools/render-stl.py sonata/sonata-one-model.stl
+
+draws `sonata-one-model.png` again from the STL. That script is in the
+repository's top-level [`tools/`](../tools/) and needs `numpy` and Pillow.
+
 | Tool | Purpose |
 | --- | --- |
 | `tools/export-models.sh` | Rebuild the STEP models from upstream |
@@ -200,6 +206,8 @@ embedded in the upstream Altium board file, and most were made by component
 manufacturers and other third parties rather than by NewAE or this repository.
 They are included with their shapes unchanged. They remain under their owners'
 terms, and neither license above grants any rights in them.
+`sonata-one-model.png` is a picture of the populated mesh, so it shows these
+models too.
 
 What the source model files say about themselves:
 

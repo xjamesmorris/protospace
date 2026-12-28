@@ -32,6 +32,7 @@ has been adjusted twice since this print; see [Versions](#versions).
 | `sonata-case-v0.3-lid.stl` | **Print this.** The lid, 128 × 83 × 12 mm |
 | `sonata-case-v0.3.step` | Base and lid together for CAD programs, as two solids named `v0.3_base` and `v0.3_lid`. The same shapes as the two STL files |
 | `sonata-case-v0.3-pla.png` | The photo above. Its EXIF and XMP metadata were removed |
+| `sonata-case-v0.3-base.png`, `sonata-case-v0.3-lid.png`, `sonata-case-v0.1.png` | A picture of each STL file, drawn from the file by [`tools/render-stl.py`](../../tools/render-stl.py). They show the current files, not a print |
 | `sonata-case-v0.1.stl` | An earlier work in progress: a base alone, 128 × 83 × 15 mm. Not needed for version 0.3 |
 
 None of these files contains the board or any component. Models of the board
