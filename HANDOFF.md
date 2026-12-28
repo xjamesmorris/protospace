@@ -45,9 +45,10 @@ printed it in PLA; the photo there shows it closed over a board.
   the same Autodesk header as the case files. `rf/waveguide/README.md`
   documents it. What it does not record is in open item 2.
 - Every STL has a PNG preview of the same name beside it, 1200 × 900, drawn by
-  `tools/render-stl.py`. The top-level README has one contents table, divided
-  by directory as the owner asked, with a row per STL. `AGENTS.md` has the
-  commands and the rule to keep them current.
+  `tools/render-stl.py`. The top-level README has one contents table with a
+  row per STL, indented one column per directory level as the owner asked.
+  It is an HTML table, because a Markdown table cannot span columns.
+  `AGENTS.md` has the commands and the rule to keep them current.
 
 Last check of the published models (`sonata/tools/check-models.py`):
 

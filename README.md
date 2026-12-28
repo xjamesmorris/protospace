@@ -8,18 +8,40 @@ Contributions welcome!
 
 ## Contents
 
-| Preview | Model | What it is |
-| --- | --- | --- |
-| **[`sonata/`](sonata/)** | | **Models of the Sonata One development board.** Besides the mesh below, the directory has STEP models of the bare PCB and of the board with its key parts only, a parts table, and the tools to rebuild them from the upstream KiCad project. |
-| [<img src="sonata/sonata-one-model.png" width="220" alt="Render of the populated Sonata One board">](sonata/sonata-one-model.png) | **Populated board**<br>[`sonata-one-model.stl`](sonata/sonata-one-model.stl) | Mesh of the fully populated board, 125 × 80 mm. |
-| **[`sonata/enclosure/`](sonata/enclosure/)** | | **A 3D-printable case for the Sonata One.** Besides the meshes below, the directory has a photo of the print and a STEP file of the base and lid together. |
-| [<img src="sonata/enclosure/sonata-case-v0.3-base.png" width="220" alt="Render of the base of the Sonata One case">](sonata/enclosure/sonata-case-v0.3-base.png) | **Base, version 0.3**<br>[`sonata-case-v0.3-base.stl`](sonata/enclosure/sonata-case-v0.3-base.stl) | The base of the case, 128 × 83 × 17 mm. |
-| [<img src="sonata/enclosure/sonata-case-v0.3-lid.png" width="220" alt="Render of the lid of the Sonata One case">](sonata/enclosure/sonata-case-v0.3-lid.png) | **Lid, version 0.3**<br>[`sonata-case-v0.3-lid.stl`](sonata/enclosure/sonata-case-v0.3-lid.stl) | The lid, 128 × 83 × 12 mm: an open hexagonal mesh with a window over the display. It snaps onto the base. |
-| [<img src="sonata/enclosure/sonata-case-v0.1.png" width="220" alt="Render of version 0.1 of the Sonata One case">](sonata/enclosure/sonata-case-v0.1.png) | **Base, version 0.1**<br>[`sonata-case-v0.1.stl`](sonata/enclosure/sonata-case-v0.1.stl) | An earlier work in progress: a base alone, 128 × 83 × 15 mm. Not needed for version 0.3. |
-| **[`rf/waveguide/`](rf/waveguide/)** | | **A gauge for rectangular waveguide.** |
-| [<img src="rf/waveguide/wg-gauge-wr19-wr-51.png" width="220" alt="Render of the waveguide gauge">](rf/waveguide/wg-gauge-wr19-wr-51.png) | **Gauge, WR-19 to WR-51**<br>[`wg-gauge-wr19-wr-51.stl`](rf/waveguide/wg-gauge-wr19-wr-51.stl) | A plate 2.2 mm thick and 50 mm across with six tabs, marked 19, 22, 28, 34, 42 and 51 in raised numbers. Each tab is 0.1 mm narrower than the inside width of the rectangular waveguide of that WR size, from 4.675 mm for WR-19 to 12.854 mm for WR-51. |
+<table>
+  <tr><th colspan="3" align="left">Preview</th><th align="left">Model</th><th align="left">What it is</th></tr>
+  <tr><td colspan="5"><b><a href="sonata/"><code>sonata/</code></a></b><br>Models of the Sonata One development board. Besides the mesh below, the directory has STEP models of the bare PCB and of the board with its key parts only, a parts table, and the tools to rebuild them from the upstream KiCad project.</td></tr>
+  <tr><td></td>
+    <td colspan="2"><a href="sonata/sonata-one-model.png"><img src="sonata/sonata-one-model.png" width="200" alt="Render of the populated Sonata One board"></a></td>
+    <td width="170"><b>Populated board</b><br><a href="sonata/sonata-one-model.stl"><code>sonata-one-model.stl</code></a></td>
+    <td>Mesh of the fully populated board, 125 × 80 mm.</td>
+  </tr>
+  <tr><td></td><td colspan="4"><b><a href="sonata/enclosure/"><code>enclosure/</code></a></b><br>A 3D-printable case for the Sonata One. Besides the meshes below, the directory has a photo of the print and a STEP file of the base and lid together.</td></tr>
+  <tr><td></td><td></td>
+    <td width="200"><a href="sonata/enclosure/sonata-case-v0.3-base.png"><img src="sonata/enclosure/sonata-case-v0.3-base.png" width="200" alt="Render of the base of the Sonata One case"></a></td>
+    <td width="170"><b>Base, version 0.3</b><br><a href="sonata/enclosure/sonata-case-v0.3-base.stl"><code>sonata-case-v0.3-base.stl</code></a></td>
+    <td>The base of the case, 128 × 83 × 17 mm.</td>
+  </tr>
+  <tr><td></td><td></td>
+    <td width="200"><a href="sonata/enclosure/sonata-case-v0.3-lid.png"><img src="sonata/enclosure/sonata-case-v0.3-lid.png" width="200" alt="Render of the lid of the Sonata One case"></a></td>
+    <td width="170"><b>Lid, version 0.3</b><br><a href="sonata/enclosure/sonata-case-v0.3-lid.stl"><code>sonata-case-v0.3-lid.stl</code></a></td>
+    <td>The lid, 128 × 83 × 12 mm: an open hexagonal mesh with a window over the display. It snaps onto the base.</td>
+  </tr>
+  <tr><td></td><td></td>
+    <td width="200"><a href="sonata/enclosure/sonata-case-v0.1.png"><img src="sonata/enclosure/sonata-case-v0.1.png" width="200" alt="Render of version 0.1 of the Sonata One case"></a></td>
+    <td width="170"><b>Base, version 0.1</b><br><a href="sonata/enclosure/sonata-case-v0.1.stl"><code>sonata-case-v0.1.stl</code></a></td>
+    <td>An earlier work in progress: a base alone, 128 × 83 × 15 mm. Not needed for version 0.3.</td>
+  </tr>
+  <tr><td colspan="5"><b><a href="rf/"><code>rf/</code></a></b><br>Radio-frequency hardware.</td></tr>
+  <tr><td></td><td colspan="4"><b><a href="rf/waveguide/"><code>waveguide/</code></a></b><br>A gauge for rectangular waveguide.</td></tr>
+  <tr><td></td><td></td>
+    <td width="200"><a href="rf/waveguide/wg-gauge-wr19-wr-51.png"><img src="rf/waveguide/wg-gauge-wr19-wr-51.png" width="200" alt="Render of the waveguide gauge"></a></td>
+    <td width="170"><b>Gauge, WR-19 to WR-51</b><br><a href="rf/waveguide/wg-gauge-wr19-wr-51.stl"><code>wg-gauge-wr19-wr-51.stl</code></a></td>
+    <td>A plate 2.2 mm thick and 50 mm across with six tabs, marked 19, 22, 28, 34, 42 and 51 in raised numbers. Each tab is 0.1 mm narrower than the inside width of the rectangular waveguide of that WR size, from 4.675 mm for WR-19 to 12.854 mm for WR-51.</td>
+  </tr>
+</table>
 
-The table is divided by directory, and each directory's README has the details.
+The table is indented by directory, and each directory's README has the details.
 Each STL file has a PNG preview of the same name beside it, drawn from the file by
 [`tools/render-stl.py`](tools/render-stl.py). Click a preview for the full picture.
 

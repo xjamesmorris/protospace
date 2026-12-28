@@ -32,8 +32,10 @@ your work changes that state.
 - **Every STL has a PNG preview beside it**, with the same name.
   `tools/render-stl.py FILE.stl` draws it. Draw it again whenever the STL
   changes, add one with each new STL, and give the model a row in the contents
-  table of the top-level README, under the row for its directory. Look at the
-  picture before committing it.
+  table of the top-level README, under the row for its directory. That table
+  is HTML, indented one column per directory level: copy a row from the same
+  level, and keep the table free of blank lines. Look at the picture before
+  committing it.
 - Check a file's size before adding it. GitHub rejects files over 100 MB.
 - **Remove metadata from photos before adding them.** Strip EXIF and XMP
   (device, time, location) without re-encoding the image, and confirm that
