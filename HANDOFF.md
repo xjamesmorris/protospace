@@ -1,9 +1,9 @@
 # Handoff
 
 **Snapshot:** 2026-12-28, after the owner added a waveguide gauge in
-`rf/waveguide/`, every STL was given a PNG preview, and the top-level README
-was given a contents table that shows them. The Sonata models and the case
-have not changed since 2026-12-27.
+`rf/waveguide/`, every STL was given a PNG preview, the top-level README was
+given a contents table that shows them, and the gauge was given a README.
+The Sonata models and the case have not changed since 2026-12-27.
 
 A point-in-time restart note. Check `git log` and the files themselves before
 relying on it, and update it whenever the state below changes.
@@ -42,11 +42,12 @@ printed it in PLA; the photo there shows it closed over a board.
   in numbers raised 0.8 mm. The tabs are 4.675, 5.590, 7.012, 8.536, 10.568
   and 12.854 mm wide, each 0.100 mm less than the inside width of the WR size
   it is marked with. The mesh is a binary STL of 6,862 triangles, closed, with
-  the same Autodesk header as the case files. Nothing else about it is
-  recorded; see open item 2.
+  the same Autodesk header as the case files. `rf/waveguide/README.md`
+  documents it. What it does not record is in open item 2.
 - Every STL has a PNG preview of the same name beside it, 1200 × 900, drawn by
-  `tools/render-stl.py`. The top-level README has a contents table with one
-  row per STL. `AGENTS.md` has the commands and the rule to keep them current.
+  `tools/render-stl.py`. The top-level README has one contents table, divided
+  by directory as the owner asked, with a row per STL. `AGENTS.md` has the
+  commands and the rule to keep them current.
 
 Last check of the published models (`sonata/tools/check-models.py`):
 
@@ -85,16 +86,13 @@ machine that has `DRAWEXE`.
    - Whether to publish the CAD source. Only exports are here, so the case
      cannot be changed from this repository.
 
-2. **`rf/waveguide/` has no README.** Needs the owner. `AGENTS.md` asks every
-   directory README to say where its models came from and under which
-   license, and the top-level README sends readers to those READMEs for it.
-   To write one, ask the owner:
-   - whether the gauge is the owner's own design, and its license;
-   - what it is for and how it is used. The geometry suggests each tab is
-     pushed into a waveguide opening to tell which size it is, but that is a
-     reading of the shape, not something the owner has said;
-   - whether it has been printed, in what material, and whether the 0.1 mm
-     of clearance on each tab works in practice.
+2. **Waveguide gauge: what is not recorded.** Needs the owner.
+   - How it is used. The README gives the geometry: each tab is 0.1 mm
+     narrower than one waveguide size's inside width. That it is pushed into
+     a waveguide opening to tell the size is a reading of the shape, not
+     something the owner has said, and the README does not say it.
+   - Whether it has been printed, in what material, and whether 0.05 mm of
+     room on each side of a tab is enough in a print.
 
 3. **Measure a real board.** Needs the owner and calipers. The models lack the
    parts that set an enclosure's height:
@@ -136,9 +134,9 @@ machine that has `DRAWEXE`.
 
 8. **For the owner to confirm:** `sonata/tools/LICENSE` puts the scripts under
    the MIT License in the owner's name. It was added in pull request #1.
-   `tools/render-stl.py`, added on 2026-12-28, is outside that directory and
-   carries no license marking of its own, so only the top-level README's
-   CC BY 4.0 statement covers it. Ask the owner which license it should have.
+   On 2026-12-28 the owner chose the GPL for the new `tools/render-stl.py`,
+   not the MIT License. Ask whether the scripts in `sonata/tools/` should
+   stay under MIT.
 
 ## Decisions on record
 
@@ -188,6 +186,13 @@ machine that has `DRAWEXE`.
   repository so that a preview can be drawn again when its STL changes. The
   board's preview shows the third-party component models; `sonata/README.md`
   says so beside its notice about them.
+- Answered by the owner on 2026-12-28: "i made it, license is default for
+  repo" about the waveguide gauge, and "use GPL" about
+  `tools/render-stl.py`. So the gauge is the owner's original work under
+  CC BY 4.0, and `rf/waveguide/README.md` says so. The script is marked
+  `GPL-3.0-only`, with the license text from gnu.org in `tools/LICENSE`. The
+  owner did not say "only" or "or later"; "only" was chosen as the
+  narrower reading and can be changed.
 - Photos are published without metadata. The owner asked for the EXIF data to
   be removed from the first one; `AGENTS.md` now has that as a rule.
 

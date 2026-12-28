@@ -16,6 +16,9 @@ the one that marks a valid colour with bit 15). Everything else is drawn grey.
 
 The picture is drawn by a small software rasteriser, so this needs no display
 and no 3D library: only numpy and Pillow.
+
+Copyright (C) 2026 James Morris
+SPDX-License-Identifier: GPL-3.0-only
 """
 from __future__ import annotations
 
