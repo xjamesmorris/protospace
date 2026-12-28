@@ -60,8 +60,8 @@ through `check-models.py` on a machine that has `DRAWEXE`.
 ## Open, in suggested order
 
 1. **Case: what is still unanswered.** Needs the owner.
-   - Has the current base been printed? The README says that no print of it is
-     recorded, and its photo shows the first export.
+   - A photo of the current base, if the owner wants one. The photo in the
+     README shows the first export.
    - The modelled Ethernet jack overlaps the sill of its opening by 0.5 mm.
      Intended, or to change?
    - Print settings and anything else learned from fitting the printed case,
@@ -150,6 +150,10 @@ through `check-models.py` on a machine that has `DRAWEXE`.
   exported under, `sonata-case-v0.3.step.step`. Compared with the STEP it
   replaced: the lid solid is identical and the base differs only at the two
   Qwiic openings.
+- Answered by the owner on 2026-12-27, when asked whether the current base
+  had been printed: "all have been printed". The enclosure README records
+  that the current base has been printed. The owner did not say how it fitted,
+  and the README's assembly steps are still unconfirmed (open item 1).
 - Photos are published without metadata. The owner asked for the EXIF data to
   be removed from the first one; `AGENTS.md` now has that as a rule.
 

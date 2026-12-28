@@ -21,7 +21,8 @@ has been adjusted twice since this print; see [Versions](#versions).
 - **Lid:** held by two hooks on its front edge, and located by a lip that sits
   inside the walls of the base.
 - **Status:** printed in PLA and closed over a real board, as the photo shows.
-  Read [Before you print](#before-you-print).
+  The owner reports that the current files have been printed too. Read
+  [Before you print](#before-you-print).
 
 ## Files
 
@@ -87,8 +88,8 @@ headers, the joystick, the buttons and the top-side DIP switches.
 ## Before you print
 
 - **The photo shows an earlier base.** Since that print, one hook window was
-  made taller and both Qwiic openings were made larger. No print of the
-  current base is recorded here.
+  made taller and both Qwiic openings were made larger. The owner reports that
+  the current base has been printed as well; the photo has not been retaken.
 - **The Ethernet opening is tight in the models.** The modelled jack overlaps
   the sill of its opening by 0.5 mm. The printed case closes over a real board
   all the same.
