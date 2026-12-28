@@ -1,7 +1,8 @@
 # Handoff
 
-**Snapshot:** 2026-12-21, after the owner published version 0.3 of the case
-and re-exported its base with a corrected hook window.
+**Snapshot:** 2026-12-27, after the owner re-exported the base of the version
+0.3 case with larger Qwiic openings (commit `90c4f3e`), supplied a STEP export
+to match, and the enclosure README was rewritten to be easier to read.
 
 A point-in-time restart note. Check `git log` and the files themselves before
 relying on it, and update it whenever the state below changes.
@@ -28,8 +29,11 @@ printed it in PLA; the photo there shows it closed over a board.
 - `sonata/enclosure/` has the case: `sonata-case-v0.3.step`, an STL each for
   the base and the lid, a photo of the print, and the earlier base-only
   `sonata-case-v0.1.stl`.
-- `sonata/enclosure/README.md` documents the case: its frame, every opening,
-  the lid, and how it fits the board models.
+- `sonata/enclosure/README.md` documents the case. It opens with what a person
+  printing the case needs (which files, assembly, what each side gives access
+  to, what to know first, the version history) and names the sides left,
+  right, back and front. The dimensions, every opening, the lid and the fit
+  against the board models follow under "Dimensions".
 
 Last check of the published models (`sonata/tools/check-models.py`):
 
@@ -43,20 +47,27 @@ Last check of the published models (`sonata/tools/check-models.py`):
 | `enclosure/sonata-case-v0.3-base.stl` | missing | 0 of 31 | 0 of 412 |
 | `enclosure/sonata-case-v0.3-lid.stl` | missing | 0 of 31 | 0 of 412 |
 
-The four STL rows were run on 2026-12-21. The three board STEP rows are from
-2026-12-18; those files have not changed since. A case file is expected to show
-no board and no parts. `enclosure/sonata-case-v0.3.step` has not been through
-`check-models.py`, because the machine used on 2026-12-21 had no `DRAWEXE`. Its
-text shows two solids, `v0.3_base` and `v0.3_lid`, whose vertices span the
-same boxes as the two version 0.3 meshes.
+The four STL rows were run again on 2026-12-27. The three board STEP rows are
+from 2026-12-18; those files have not changed since. A case file is expected to
+show no board and no parts. `enclosure/sonata-case-v0.3.step` has not been
+through `check-models.py`, because the machine used on 2026-12-21 and
+2026-12-27 had no `DRAWEXE`; the script stops with `DRAWEXE not found`. Read
+from its text instead: two solids, `v0.3_base` (229 faces) and `v0.3_lid`
+(404 faces), spanning the same boxes as the two version 0.3 meshes, and every
+vertex of each solid (323 and 785) coincides with a vertex of its mesh. Run it
+through `check-models.py` on a machine that has `DRAWEXE`.
 
 ## Open, in suggested order
 
 1. **Case: what is still unanswered.** Needs the owner.
+   - Has the current base been printed? The README says that no print of it is
+     recorded, and its photo shows the first export.
    - The modelled Ethernet jack overlaps the sill of its opening by 0.5 mm.
      Intended, or to change?
    - Print settings and anything else learned from fitting the printed case,
-     for the enclosure README. It records only "PLA".
+     for the enclosure README. It records only "PLA". Its assembly steps come
+     from the geometry, not from the owner: the print orientation of the lid
+     and how the lid goes on are worth confirming.
    - Whether to publish the CAD source. Only exports are here, so the case
      cannot be changed from this repository.
 
@@ -90,9 +101,10 @@ same boxes as the two version 0.3 meshes.
 
 5. **Optional: a fit check for the case.** The measurements in the enclosure
    README were made with throwaway scripts: the STL meshes voxelised at 0.1 mm
-   with numpy, then compared with `parts.tsv`. If the case keeps changing, turn
-   that into a tool under `sonata/tools/` so each new export is checked the
-   same way.
+   with numpy, then compared with `parts.tsv`. They were written a second time
+   on 2026-12-27 to find what the new base changed. If the case keeps changing,
+   turn that into a tool under `sonata/tools/` so each new export is checked
+   the same way.
 
 6. **Optional: stand-ins for the unmodelled parts.** Once measured, simple
    solids for C5, P8 to P10 and SW9 would make clearance checks complete.
@@ -124,6 +136,20 @@ same boxes as the two version 0.3 meshes.
   0.3 base and STEP again, in place, with a taller hook window. Checked: that
   window is the only change to the base, the lid is unchanged, and base and
   lid no longer overlap. The print in the photo predates the change.
+- The owner exported the version 0.3 base again, in place, in commit `90c4f3e`
+  (2026-12-27, "Adjust base so Qwiic connector fits"). Checked against the
+  previous base: the two Qwiic openings are the only change (Qwiic 0 from
+  7.0 × 3.9 to 8.0 × 4.9 mm, Qwiic 1 from 6.7 × 3.4 to 7.7 × 3.9 mm), 25 mm³
+  of material was removed and none added, and base and lid still do not
+  overlap. The enclosure README has a "Versions"
+  table for these same-name exports.
+- That commit left `sonata-case-v0.3.step` with the earlier Qwiic openings.
+  When told, the owner supplied a new STEP export the same day (timestamp
+  2026-12-27T16:46), which replaced the file in place at the owner's request.
+  It was copied unchanged, so its header still carries the name it was
+  exported under, `sonata-case-v0.3.step.step`. Compared with the STEP it
+  replaced: the lid solid is identical and the base differs only at the two
+  Qwiic openings.
 - Photos are published without metadata. The owner asked for the EXIF data to
   be removed from the first one; `AGENTS.md` now has that as a rule.
 
@@ -140,5 +166,6 @@ produces it as `build/sonata/out/sonata-one-model-full.step`.
 
 Environment for the model work: Fedora 44, KiCad 10.0.8, OCCT 7.9.3
 (`DRAWEXE`), Python 3 with numpy. No FreeCAD, no display. `AGENTS.md` lists the
-pitfalls. The 2026-12-21 update was made on macOS with Python 3 and numpy only:
-no KiCad and no `DRAWEXE`, so nothing was exported and no STEP file was checked.
+pitfalls. The 2026-12-21 and 2026-12-27 updates were made on macOS with Python 3
+and numpy only. That machine has no `DRAWEXE`, and its KiCad was not used, so
+nothing was exported and no STEP file went through `check-models.py`.
